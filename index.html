@@ -106,6 +106,39 @@ box-shadow:inset 0 0 0 2px var(--neon),0 0 40px rgba(0,255,85,.35);clip-path:pol
 .tt .ttr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tt .bar{height:6px;background:var(--gm-rec);margin:6px 0;box-shadow:inset 0 0 0 1px var(--dim)}.tt .bar i{display:block;height:100%;background:var(--neon)}
 .tt video{width:100%;max-width:220px;display:block;margin:8px 0;background:#000}.tt .tte{color:var(--crimson);font-size:11px}
 .ty.manual{color:var(--void);background:#ff8fa3}
+
+/* ---- friendly redesign ---- */
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.tips{margin-top:12px;font-size:10px;line-height:1.7;color:var(--muted)}.tips b{color:var(--neon-b)}
+.trk{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}.trk span{font-size:8.5px;letter-spacing:1px;padding:2px 6px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--dim)}
+.trk span.d{color:var(--void);background:var(--glow);box-shadow:none}.trk span.n{color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);animation:pulse 1s infinite alternate}.trk i{width:10px;height:1px;background:var(--dim)}
+.del{font-size:10px;color:var(--muted);cursor:pointer}.del:hover{color:#ff8fa3}
+.ii{display:inline-block;position:relative;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;font-size:10px;font-style:normal;color:var(--void);background:var(--muted);cursor:help;margin-left:3px;vertical-align:1px}
+.ii:hover::after,.ii:focus::after{content:attr(data-tip);position:absolute;left:50%;top:20px;transform:translateX(-50%);width:min(260px,70vw);padding:8px 10px;background:#06120a;color:#e6ffee;
+ box-shadow:inset 0 0 0 1px var(--neon);font:400 11px/1.5 var(--mono);letter-spacing:0;text-align:left;z-index:30;white-space:normal}
+.fv{padding:10px}.fv video{width:100%;max-width:none;max-height:56vh;margin:0}
+.mbar{position:relative;height:30px;margin-top:8px;background:var(--gm-rec);box-shadow:inset 0 0 0 1px var(--dim);cursor:pointer;touch-action:manipulation}
+.mbar i{position:absolute;top:4px;bottom:4px;min-width:6px;border-radius:2px;opacity:.9}.mbar i:hover{opacity:1;outline:1px solid #fff}
+.mbar i.evp,.lg.evp{background:var(--neon)}.mbar i.reaction,.lg.reaction{background:var(--amber)}.mbar i.sound,.lg.sound{background:#7fd8ff}.mbar i.manual,.lg.manual{background:#ff8fa3}
+.mbar b{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+.legend{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lg{display:inline-block;width:12px;height:8px;margin-left:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+.card{padding:12px;background:var(--gm-rec);box-shadow:inset 0 0 0 1px var(--dim);cursor:pointer;display:flex;flex-direction:column;gap:6px}.card:hover{box-shadow:inset 0 0 0 1px var(--neon)}
+.card .ct{font:900 20px var(--mono);color:var(--neon-b);text-shadow:0 0 10px var(--neon)}.card .cw{font-size:11px;color:#cfe;flex:1}.card .cplay{font:900 12px var(--mono);color:var(--void);background:var(--neon);text-align:center;padding:8px}
+.st{font-size:9px;font-weight:900;letter-spacing:1px;padding:2px 6px}.st.s3{color:var(--void);background:#00FF55}.st.s2{color:var(--void);background:var(--amber)}.st.s1{color:var(--muted);box-shadow:inset 0 0 0 1px var(--dim)}
+.ih{grid-template-columns:70px 130px 70px 1fr !important}
+.what{font-size:11px;color:var(--neon-b);margin-bottom:6px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.lbl{font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-right:4px}
+.btn.mk.on{background:var(--neon);color:var(--void)}
+.aud{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:8px}.aud audio{display:block;margin-top:3px}
+.cmts{margin-top:10px;padding:8px;background:rgba(127,216,255,.05);box-shadow:inset 0 0 0 1px rgba(127,216,255,.3)}.cmts .c{font-size:11px;margin-top:6px;color:#e6ffee}.cmts .c b{color:#7fd8ff}.cmts .c span{color:var(--muted);font-size:9px}
+.cmts input{padding:7px;font-size:12px}
+details.more{margin-top:10px;box-shadow:inset 0 0 0 1px var(--dim);padding:0 10px}details.more summary{cursor:pointer;padding:9px 0;font:700 10px var(--mono);letter-spacing:1.5px;color:var(--neon)}details.more[open]{padding-bottom:10px}
+.sel{background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:9px;font:12px var(--mono)}
+.toast.mini{padding:12px 16px;top:auto;bottom:40px}.tour{max-width:520px;margin:20px auto;width:100%}
+.ib2 > video{max-width:640px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.ih{grid-template-columns:62px 1fr 64px !important}.ih .w{grid-column:1/-1}
+ .row2 .btn{flex:1 1 auto;justify-content:center}.btn{padding:9px 11px}.fv video{max-height:40vh}}
 </style></head><body>
 <canvas id="hud"></canvas>
 <div class="topbar layer"><div class="led" id="led"></div><div><div class="ttl">SPECTRAL LABS // EVIDENCE PORTAL</div><div class="sub">MEM: <span id="hex">0x7F4A</span> // <span id="whoami">NOT AUTHENTICATED</span></div></div>
@@ -141,11 +174,24 @@ setInterval(()=>{const t=document.getElementById('clk');if(t)t.textContent=new D
 <script>
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hms=t=>{t=Math.floor(t);return Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
-const TY={evp:'POSSIBLE EVP',reaction:'REACTION',sound:'SOUND',manual:'ADDED BY YOU'};
+const GB=b=>b==null?'?':(b/1e9>=1?(b/1e9).toFixed(1)+' GB':(b/1e6).toFixed(0)+' MB');
+const mins=s=>s<90?'about a minute':s<3600?'about '+Math.round(s/60)+' min':'about '+(s/3600).toFixed(1)+' hr';
+// plain-English labels
+const TY={evp:'POSSIBLE VOICE',reaction:'TEAM REACTION',sound:'STRANGE SOUND',manual:'ADDED BY YOU'};
+const TYI={evp:'A short voice-like sound when nobody on the team was talking. Could be an EVP - or someone far away, a radio, a pet. Listen and decide.',
+ reaction:'The team reacted to something - a scream, a gasp, or someone saying "did you hear that?". The clip starts before the reaction so you can catch what caused it.',
+ sound:'A loud or unusual sound like a knock, bang, door or footsteps that stood out from the room.',manual:'A moment someone added by hand because the scanner missed it.'};
+const STR=x=>x.score>=.85?['STRONG','s3']:x.score>=.7?['MAYBE','s2']:['WEAK','s1'];
+const tip=t=>`<span class="ii" tabindex="0" data-tip="${esc(t)}">ⓘ</span>`;
 let TOKEN=localStorage.getItem('sl_token'),USER=localStorage.getItem('sl_user'),RES=null,FILTER='all',poll=null;
+const CSEEN=JSON.parse(localStorage.getItem('sl_cseen')||'{}');
 async function api(path,opt={}){const r=await fetch(BOX_URL+path,{...opt,headers:{...(opt.headers||{}),...(TOKEN?{Authorization:'Bearer '+TOKEN}:{})}});
  if(r.status===401){logout();throw new Error('login required')}const t=await r.text();let d;try{d=JSON.parse(t)}catch{d={error:t}};if(!r.ok&&!d.error)d.error='Error '+r.status;return d}
-function busy(on,txt){window.HUD_OVERDRIVE=on;$('sys').textContent=txt||(on?'STATUS: OVERDRIVE // TRANSFER':'STATUS: NOMINAL // STANDBY');$('sys').className=on?'active':'';$('led').className='led'+(on?' busy':'')}
+const post=(path,body)=>api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+function busy(on,txt){window.HUD_OVERDRIVE=on;$('sys').textContent=txt||(on?'STATUS: UPLOADING':'STATUS: READY');$('sys').className=on?'active':'';$('led').className='led'+(on?' busy':'')}
+function dl(url,name){const a=document.createElement('a');a.href=url;if(name)a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function toastMsg(txt,ok=true){document.querySelectorAll('.toast.mini').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast mini';
+ t.innerHTML=`<b style="color:${ok?'var(--neon-b)':'#ff8fa3'}">${esc(txt)}</b>`;document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
 const EMBLEM=`<svg viewBox="0 0 200 200" class="emblem"><defs>
 <radialGradient id="sh"><stop offset="0" stop-color="#0A2914"/><stop offset=".6" stop-color="#041007"/><stop offset="1" stop-color="#020503"/></radialGradient>
 <radialGradient id="bl"><stop offset="0" stop-color="rgba(0,255,85,.45)"/><stop offset=".5" stop-color="rgba(0,204,68,.15)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
@@ -160,73 +206,212 @@ const EMBLEM=`<svg viewBox="0 0 200 200" class="emblem"><defs>
 <circle class="bloom" cx="100" cy="100" r="48" fill="url(#bl)"/>
 <circle class="bloom" cx="114" cy="30" r="13" fill="url(#fl)"/><rect class="bloom" x="81" y="29" width="66" height="2" fill="url(#st)"/>
 <text x="100" y="117" text-anchor="middle" class="sl">SL</text></svg>`;
-function loginView(){clearInterval(poll);$('whoami').textContent='NOT AUTHENTICATED';
- $('app').innerHTML=`<div class="hero">${EMBLEM}<div class="glitch" data-t="SPECTRAL LABS">SPECTRAL LABS</div><div class="sub" style="margin-top:6px">EVIDENCE ANALYSIS PORTAL</div></div>
- <div class="frame login"><div class="ph">■ OPERATOR LOGIN</div><div class="pb"><label>NAME</label><input id="u" autocomplete="username"><label>PASSWORD</label><input id="p" type="password" autocomplete="current-password">
- <div class="err" id="e"></div><button class="cmd" style="height:46px;width:100%;margin-top:6px" id="go">AUTHENTICATE</button></div></div>
- <div class="frame pb help" style="max-width:380px;margin:0 auto">Upload your investigation footage. The Spectral Labs AI scanner listens to every second, flags possible EVPs, voices, reactions and sounds, and gives you a timeline of clips with <b>enhanced audio</b> plus a written summary.</div>`;
+
+// ================= LOGIN =================
+function loginView(){clearInterval(poll);$('whoami').textContent='NOT LOGGED IN';
+ $('app').innerHTML=`<div class="hero">${EMBLEM}<div class="glitch" data-t="SPECTRAL LABS">SPECTRAL LABS</div><div class="sub" style="margin-top:6px">EVIDENCE CHECKER FOR YOUR INVESTIGATION VIDEOS</div></div>
+ <div class="frame login"><div class="ph">■ LOG IN</div><div class="pb"><label>YOUR NAME</label><input id="u" autocomplete="username"><label>PASSWORD</label><input id="p" type="password" autocomplete="current-password">
+ <div class="err" id="e"></div><button class="cmd" style="height:46px;width:100%;margin-top:6px" id="go">LOG IN</button>
+ <div class="help" style="margin-top:10px">No login yet? Ask Jared to make you one.</div></div></div>
+ <div class="frame pb help" style="max-width:420px;margin:0 auto"><b>How it works:</b> upload a video from your investigation. An AI listens to every second and points out moments worth a listen - possible voices, team reactions and strange sounds - with cleaned-up audio, clips you can download, and a short summary. You get a pop-up when it's done.</div>`;
  const go=async()=>{$('e').textContent='';$('go').disabled=true;try{const r=await fetch(BOX_URL+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:$('u').value,password:$('p').value})});
-  const d=await r.json();if(d.token){TOKEN=d.token;USER=d.user;localStorage.setItem('sl_token',TOKEN);localStorage.setItem('sl_user',USER);homeView()}else $('e').textContent=d.error||'Login failed'}
-  catch(x){$('e').textContent='Can\'t reach the Spectral Labs server right now. It may be powered down - try again later.'}$('go').disabled=false};
+  const d=await r.json();if(d.token){TOKEN=d.token;USER=d.user;localStorage.setItem('sl_token',TOKEN);localStorage.setItem('sl_user',USER);localStorage.getItem('sl_tour_'+USER)?homeView():tourView()}else $('e').textContent=d.error||'Login failed'}
+  catch(x){$('e').textContent='Can\'t reach the Spectral Labs server right now. It may be turned off - try again later.'}$('go').disabled=false};
  $('go').onclick=go;$('p').onkeydown=e=>{if(e.key==='Enter')go()}}
 function logout(){api('/api/logout',{method:'POST'}).catch(()=>{});TOKEN=null;localStorage.removeItem('sl_token');loginView()}
-async function homeView(){clearInterval(poll);$('whoami').textContent='OPERATOR: '+USER.toUpperCase()+' // <a style="color:var(--amber);cursor:pointer" id="lo">LOG OUT</a>';$('whoami').innerHTML=$('whoami').textContent;$('lo').onclick=logout;
- $('app').innerHTML=`<div class="frame"><div class="ph">■ UPLOAD FOOTAGE <span>MP4 · MOV · MKV · AVI · WEBM</span></div><div class="pb">
- <div class="drop" id="drop"><b>DROP VIDEO FILES HERE</b>or tap to choose from your device<br><span style="font-size:9px">Big files are fine - if your connection drops, just upload the same file again and it picks up where it left off.</span></div>
- <input type="file" id="pick" accept="video/*" multiple style="display:none"><div id="ups"></div></div></div>
- <div class="frame rec"><div class="ph">■ YOUR INVESTIGATIONS <span id="cnt"></span></div><div id="files"><div class="pb" style="color:var(--muted)">// LOADING...</div></div></div>`;
- const dz=$('drop');dz.onclick=()=>$('pick').click();$('pick').onchange=e=>[...e.target.files].forEach(upload);
+
+// ================= WELCOME TOUR (first login) =================
+function tourView(){const S=[['1 · UPLOAD','⬆','Tap <b>UPLOAD VIDEOS</b> and pick your investigation footage - phone videos, camera files, whole folders. Big files are fine. Adding where and when it was filmed helps.'],
+ ['2 · WAIT','⏳','The AI checks every second of your video. You\'ll see its progress and roughly how long is left. Keep the page open and you\'ll get a pop-up when it\'s done - or just come back later.'],
+ ['3 · LISTEN','🎧','Your results start with the <b>3 strongest moments</b>. Tap play, listen with headphones, and mark each one 👍 real, 👎 nothing or 🙋 that was me - that teaches the scanner. Download clips or the whole evidence pack anytime.']];let i=0;
+ const draw=()=>{$('app').innerHTML=`<div class="frame tour"><div class="ph">■ WELCOME, ${esc(USER.toUpperCase())} <span>${i+1} / 3</span></div><div class="pb" style="text-align:center;padding:26px 18px">
+  <div style="font-size:54px">${S[i][1]}</div><div class="glitch" style="font-size:20px;margin:8px 0 12px" data-t="${S[i][0]}">${S[i][0]}</div><div style="font-size:13px;line-height:1.7;color:#e6ffee">${S[i][2]}</div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:22px">${i?'<button class="btn" id="tb">◄ BACK</button>':''}<button class="cmd" style="height:44px" id="tn">${i<2?'NEXT ►':'GOT IT - LET\'S GO'}</button></div>
+  <div style="margin-top:12px"><a style="color:var(--muted);cursor:pointer;font-size:10px" id="ts">skip</a></div></div></div>`;
+  $('tn').onclick=()=>{if(i<2){i++;draw()}else done()};if($('tb'))$('tb').onclick=()=>{i--;draw()};$('ts').onclick=done};
+ const done=()=>{localStorage.setItem('sl_tour_'+USER,'1');homeView()};draw()}
+
+// ================= HELP =================
+function helpView(){clearInterval(poll);$('app').innerHTML=`<div><button class="btn" id="back">◄ BACK</button></div>
+ <div class="frame"><div class="ph">■ HELP</div><div class="pb help" style="font-size:12px">
+ <p><b>What files work?</b> Pretty much any video: phone videos (.mov, .mp4), action cams, camcorders, screen recordings of a live stream. You can pick a whole folder at once.</p>
+ <p><b>How long does it take?</b> Uploading depends on your internet. Scanning takes roughly 5-10 minutes for an hour of footage, plus a few minutes for the deep check. If someone else's video is ahead of yours, it waits its turn - you'll see your place in line.</p>
+ <p><b>My upload stopped.</b> Just upload the same file again - it picks up where it left off.</p>
+ <p><b>What do STRONG / MAYBE / WEAK mean?</b> How sure the scanner is that a moment is worth your time. It's a pointer, not proof.</p>
+ <p><b>What are 👍 / 👎 / 🙋?</b> Your verdict on each moment. 👍 = real / interesting, 👎 = nothing, 🙋 = that was me or my team. The scanner learns from these and gets better over time.</p>
+ <p><b>Downloads:</b> each moment has download buttons for the cleaned-up clip, the original, and the isolated voice. <b>EVIDENCE PACK</b> zips the report plus your kept clips (or the top 10) and any TikToks.</p>
+ <p><b>Sharing:</b> 🔗 SHARE makes a link to one moment that anyone can watch without logging in. It stops working after 7 days.</p>
+ <p><b>Storage:</b> your original videos are kept on Jared's server. You can delete old originals to free space - your results and clips stay.</p>
+ <p><b>Something broke?</b> Tell Jared, and mention the video name.</p></div></div>
+ <div class="frame"><div class="ph">■ WHAT IT CAN AND CAN'T DO</div><div class="pb help" style="font-size:12px">
+ <p>✔ It <b>listens to every second</b>, finds voices when nobody on the team was talking, catches screams, gasps and "did you hear that?" moments, picks out knocks, bangs and doors, cleans up the audio, and has a second AI double-check voices and describe what the camera shows.</p>
+ <p>✘ It <b>can miss</b> very faint sounds, things buried under talking or wind, and things that only show on camera with no sound. It also flags normal stuff sometimes - a distant car, a pet, someone in the next room.</p>
+ <p>It never says "ghost". It says <b>"worth a listen"</b>. You decide what it is.</p></div></div>`;$('back').onclick=homeView}
+
+// ================= HOME =================
+async function homeView(){clearInterval(poll);
+ $('whoami').innerHTML='LOGGED IN: '+esc(USER.toUpperCase())+' // <a style="color:var(--amber);cursor:pointer" id="lo">LOG OUT</a>';$('lo').onclick=logout;
+ const today=new Date().toISOString().slice(0,10);
+ $('app').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="sub" id="stor">checking storage...</div><button class="btn" id="helpb">❓ HELP</button></div>
+ <div class="frame"><div class="ph">■ UPLOAD VIDEOS <span>STEP 1</span></div><div class="pb">
+  <div class="grid2"><div><label>WHERE WAS THIS FILMED? ${tip('Shows on your TikTok clips and in the report. Optional.')}</label><input id="i_place" maxlength="100" placeholder="e.g. Huntington Poor Farm" value="${esc(localStorage.getItem('sl_place')||'')}"></div>
+  <div><label>DATE</label><input id="i_date" type="date" value="${today}"></div></div>
+  <label>WHO WAS THERE? ${tip('Names of everyone on the team, so their voices are less likely to be flagged. Optional.')}</label><input id="i_who" maxlength="150" placeholder="e.g. Allie, Greg, Jared" value="${esc(localStorage.getItem('sl_who')||'')}">
+  <label>ANYTHING ELSE? (OPTIONAL)</label><input id="i_notes" maxlength="200" placeholder="e.g. heard footsteps upstairs around 11pm">
+  <div class="drop" id="drop" style="margin-top:12px"><b>⬆ UPLOAD VIDEOS</b>tap to choose, or drag them here</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="pickf">📁 CHOOSE A WHOLE FOLDER</button></div>
+  <input type="file" id="pick" accept="video/*" multiple style="display:none"><input type="file" id="pickd" webkitdirectory multiple style="display:none">
+  <div class="tips"><b>TIPS:</b> keep this page open until it says <b>✓ uploaded</b> (you can use other tabs) · if your connection drops, upload the same file again and it continues where it stopped · phone videos (.mov / .mp4) are perfect · several videos from one night are grouped together</div>
+  <div id="ups"></div></div></div>
+ <div class="frame rec"><div class="ph">■ YOUR VIDEOS <span id="cnt"></span></div><div id="files"><div class="pb" style="color:var(--muted)">Loading...</div></div></div>`;
+ $('helpb').onclick=helpView;
+ const files=list=>{const info={place:$('i_place').value.trim(),date:$('i_date').value,who:$('i_who').value.trim(),notes:$('i_notes').value.trim()};
+  localStorage.setItem('sl_place',info.place);localStorage.setItem('sl_who',info.who);
+  const vids=[...list].filter(f=>/\.(mp4|mov|mkv|avi|webm|m4v)$/i.test(f.name));if(!vids.length){toastMsg('No video files found there',false);return}
+  if(vids.length>1)info.night=info.date+'-'+Math.random().toString(36).slice(2,7);
+  (async()=>{for(const f of vids)await upload(f,info)})()};
+ const dz=$('drop');dz.onclick=()=>$('pick').click();$('pick').onchange=e=>files(e.target.files);$('pickf').onclick=()=>$('pickd').click();$('pickd').onchange=e=>files(e.target.files);
  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
- dz.addEventListener('drop',e=>[...e.dataTransfer.files].forEach(upload));
- await listFiles();poll=setInterval(listFiles,15000)}
+ dz.addEventListener('drop',e=>files(e.dataTransfer.files));
+ storageLine();await listFiles();poll=setInterval(listFiles,10000)}
+async function storageLine(){try{const s=await api('/api/storage');const el=$('stor');if(!el)return;
+ el.innerHTML=`💾 YOU'RE USING <b style="color:var(--neon-b)">${GB(s.videos)}</b> OF VIDEOS + ${GB(s.results)} OF RESULTS · SERVER HAS ${GB(s.free)} FREE`+
+  (s.old_videos?` · <a style="color:var(--amber);cursor:pointer" id="cln">FREE ${GB(s.old_bytes)}: DELETE ${s.old_videos} ORIGINAL VIDEO(S) OLDER THAN 60 DAYS</a>`:'');
+ if($('cln'))$('cln').onclick=async()=>{if(!confirm(`Delete ${s.old_videos} original video(s) older than 60 days?\n\nYour results, clips, TikToks and the video player copy are KEPT. Only the big original files are removed.`))return;
+  const r=await post('/api/cleanup',{days:60});toastMsg(`Freed ${GB(r.freed)}`);storageLine();listFiles()}}catch{}}
 const SEEN=JSON.parse(localStorage.getItem('sl_seen')||'{}'),VIEWED=JSON.parse(localStorage.getItem('sl_viewed')||'{}');let titleT=null;
-function saveSeen(){localStorage.setItem('sl_seen',JSON.stringify(SEEN));localStorage.setItem('sl_viewed',JSON.stringify(VIEWED))}
+function saveSeen(){localStorage.setItem('sl_seen',JSON.stringify(SEEN));localStorage.setItem('sl_viewed',JSON.stringify(VIEWED));localStorage.setItem('sl_cseen',JSON.stringify(CSEEN))}
 function announce(f){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';
- t.innerHTML=`<b>✓ YOUR RESULTS ARE READY</b><p>${esc(f.name)} has finished scanning.</p><div class="row"><button class="cmd" style="height:42px;flex:1">VIEW RESULTS</button><button class="x">LATER</button></div>`;
+ t.innerHTML=`<b>✓ YOUR RESULTS ARE READY</b><p>${esc(f.name)} has finished.</p><div class="row"><button class="cmd" style="height:42px;flex:1">SEE RESULTS</button><button class="x">LATER</button></div>`;
  document.body.appendChild(t);t.querySelector('.cmd').onclick=()=>{t.remove();resultsView(f.stem)};t.querySelector('.x').onclick=()=>t.remove();
- try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification('Spectral Labs: results ready',{body:f.name+' has finished scanning. Tap to view.',icon:'favicon.png'});n.onclick=()=>{window.focus();resultsView(f.stem);n.close()}}}catch{}
+ try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification('Spectral Labs: results ready',{body:f.name+' has finished. Tap to see.',icon:'favicon.png'});n.onclick=()=>{window.focus();resultsView(f.stem);n.close()}}}catch{}
  clearInterval(titleT);let on=false;const base=document.title;titleT=setInterval(()=>{document.title=(on=!on)?'✓ Results ready':base},1000);
  const stop=()=>{clearInterval(titleT);document.title=base;window.removeEventListener('focus',stop)};window.addEventListener('focus',stop);setTimeout(stop,60000);
  try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.18)}catch{}}
+function tracker(f){let k=0,txt='',cls='run';const st=f.status||{};
+ if(f.has_results){k=3;txt='READY'+(VIEWED[f.stem]?'':' <span class="new">NEW</span>');cls='ok'}
+ else if(st.stage==='Error'){k=2;txt='SCAN PROBLEM - TELL JARED';cls='bad'}
+ else if(st.pct>0&&st.pct<100){k=2;txt=`SCANNING ${st.pct}% · ${esc(plainStage(st.stage))}${f.eta?' · '+mins(f.eta)+' left':''}`}
+ else if(f.queued){k=1;txt=f.queue_pos>1?`IN LINE · ${f.queue_pos-1} VIDEO(S) AHEAD OF YOURS`:'NEXT UP - STARTING SOON'}
+ else{k=1;txt='WAITING TO START'}
+ const steps=['UPLOADED','IN LINE','SCANNING','READY'];
+ return `<div class="trk">${steps.map((s,i)=>`<span class="${i<k?'d':i===k?'n':''}">${i<k?'✓ ':''}${s}</span>`).join('<i></i>')}</div><div class="${cls}" style="font-size:10px;margin-top:4px">${txt}</div>`}
+const plainStage=s=>({'Extracting audio':'getting the audio','Transcribing':'writing down what was said','Sorting voices':'telling voices apart','Listening for sounds':'listening for sounds',
+ 'Analysing':'looking for moments','Checking team voices':'checking team voices','Cutting clips':'making clips','Deep check':'deep check - cleaning voices + checking the camera'}[s]||s||'').toUpperCase();
 async function listFiles(){if(!$('files'))return;let d;try{d=await api('/api/files')}catch{return}
  (d.files||[]).forEach(f=>{const was=SEEN[f.stem];if(f.has_results&&was===false)announce(f);SEEN[f.stem]=!!f.has_results});saveSeen();
- $('cnt').textContent=(d.files||[]).length+' FILE(S)';
- $('files').innerHTML=(d.files||[]).length?d.files.map(f=>{let st='<span>WAITING</span>';
-  if(f.has_results)st='<span class="ok">■ RESULTS READY</span>'+(VIEWED[f.stem]?'':'<span class="new">NEW</span>');else if(f.status&&f.status.stage==='Error')st='<span class="bad">SCAN PROBLEM - LET JARED KNOW</span>';
-  else if(f.status&&f.status.pct>0&&f.status.pct<100)st=`<span class="run">SCANNING ${f.status.pct}% · ${esc((f.status.stage||'').toUpperCase())}</span>`;else if(f.queued)st=`<span class="run">IN QUEUE · POSITION ${f.queue_pos}</span>`;
-  return `<div class="file"><div><b>${esc(f.name)}</b><small>${(f.size/1e9).toFixed(2)} GB // ${st}</small></div>${f.has_results?`<button class="btn${VIEWED[f.stem]?'':' go'}" data-s="${esc(f.stem)}">VIEW RESULTS ▶</button>`:''}</div>`}).join('')
-  :'<div class="pb" style="color:var(--muted);font-size:11px">// NO FOOTAGE YET. UPLOAD A VIDEO ABOVE AND IT WILL BE SCANNED AUTOMATICALLY.</div>';
- document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>resultsView(b.dataset.s))}
-async function upload(file){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch{}
+ $('cnt').textContent=(d.files||[]).length+' VIDEO(S)';
+ $('files').innerHTML=(d.files||[]).length?d.files.map(f=>{const newc=f.last_comment>(CSEEN[f.stem]||0);
+  return `<div class="file"><div style="flex:1;min-width:0"><b>${esc(f.name)}</b><small>${f.original_gone?'original removed (results kept)':GB(f.size)}${f.info&&f.info.place?' · 📍 '+esc(f.info.place):''}${f.comments?` · 💬 ${f.comments}`:''}${newc?' <span class="new">NEW REPLY</span>':''}</small>${tracker(f)}</div>
+  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${f.has_results?`<button class="btn${VIEWED[f.stem]?'':' go'}" data-s="${esc(f.stem)}">SEE RESULTS ▶</button>`:''}<a class="del" data-del="${esc(f.name)}">🗑 delete</a></div></div>`}).join('')
+  :'<div class="pb" style="color:var(--muted);font-size:12px">No videos yet. Upload one above and it\'ll be checked automatically.</div>';
+ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>resultsView(b.dataset.s));
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm(`Delete "${b.dataset.del}" and all its results? This can't be undone.`))return;await post('/api/delete',{name:b.dataset.del});listFiles();storageLine()})}
+async function upload(file,info){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch{}
  const box=document.createElement('div');box.className='up';$('ups').appendChild(box);busy(true);
- const CH=8*1024*1024;let off=0;try{off=(await api('/api/upload?name='+encodeURIComponent(file.name))).have||0}catch{}
- const draw=()=>box.innerHTML=`${esc(file.name)} — ${Math.round(100*off/file.size)}%<div class="bar"><i style="width:${100*off/file.size}%"></i></div>`;draw();
+ const CH=8*1024*1024;let off=0,t0=Date.now(),o0=0;try{off=o0=(await api('/api/upload?name='+encodeURIComponent(file.name))).have||0}catch{}
+ const draw=()=>{const sp=(off-o0)/Math.max(1,(Date.now()-t0)/1000),left=sp>0?(file.size-off)/sp:0;
+  box.innerHTML=`<b>${esc(file.name)}</b> — ${Math.round(100*off/file.size)}% ${off>o0?'· '+mins(left)+' left':''}<div class="bar"><i style="width:${100*off/file.size}%"></i></div>`};draw();
+ let name=file.name;
  while(off<file.size){const end=Math.min(file.size,off+CH);let ok=false;
   for(let tries=0;tries<5&&!ok;tries++){try{const d=await api('/api/upload',{method:'POST',headers:{'X-File-Name':file.name,'X-Offset':off,'X-Total':file.size},body:file.slice(off,end)});
-    if(d.error&&d.have!==undefined){off=d.have;ok=true}else if(d.error)throw new Error(d.error);else{off=d.done?file.size:d.have;ok=true}}catch(e){if(String(e).includes('login'))return;await new Promise(r=>setTimeout(r,3000*(tries+1)))}}
-  if(!ok){box.innerHTML=`<span class="bad">${esc(file.name)} — upload paused (connection problem). Upload the same file again to resume.</span>`;busy(false);return}draw()}
- box.innerHTML=`<span class="ok">✓ ${esc(file.name)} uploaded — it's in the scan queue. Keep this page open and you'll get a pop-up when the results are ready.</span>`;busy(false);listFiles()}
-async function resultsView(stem){clearInterval(poll);VIEWED[stem]=true;saveSeen();document.querySelectorAll('.toast').forEach(t=>t.remove());RES=await api('/api/results/'+encodeURIComponent(stem));if(RES.error)return alert(RES.error);SEL_STEM=stem;ttInit();setTimeout(()=>wireAdd(stem,(t,k,n)=>api('/api/add_moment/'+encodeURIComponent(stem),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t,kind:k,note:n})}),()=>resultsView(stem)),0);
- if(!RES.summary||RES.summary_quick){let n=0;const w=setInterval(async()=>{if(++n>40||SEL_STEM!==stem||!document.getElementById('sumbox'))return clearInterval(w);const r=await api('/api/results/'+encodeURIComponent(stem));if(r.summary&&r.summary!==RES.summary){RES.summary=r.summary;document.getElementById('sumbox').textContent=r.summary}if(r.summary&&!r.summary_quick)clearInterval(w)},8000)}
- const it=RES.items,c=t=>it.filter(x=>x.type===t).length;
- $('app').innerHTML=`<div><button class="btn" id="back">◄ RTN</button></div>
- <div class="frame"><div class="ph">■ ${esc(RES.video.toUpperCase())}<span>${hms(RES.duration)}</span></div><div class="pb sum" id="sumbox">${RES.summary?esc(RES.summary):'<span style="color:var(--muted)">// Writing the summary...</span>'}</div></div>
- <div class="stats"><div class="frame rec stat"><b>${hms(RES.duration)}</b><span>FOOTAGE</span></div><div class="frame rec stat"><b>${c('evp')}</b><span>POSSIBLE EVPs</span></div><div class="frame rec stat"><b>${c('reaction')}</b><span>REACTIONS</span></div><div class="frame rec stat"><b>${c('sound')}</b><span>SOUNDS</span></div></div>
- <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="chips">${[['all','ALL'],['top','TOP 10'],['evp','EVP'],['reaction','REACTIONS'],['sound','SOUNDS']].map(([k,l])=>`<button class="chip${FILTER===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div><button class="btn amber" id="addbtn">＋ ADD MISSED MOMENT</button>
- <button class="btn" id="rep">⬇ DOWNLOAD REPORT</button></div>
- <div class="frame rec"><div class="ph">■ TIMELINE <span>TAP A MOMENT TO WATCH & LISTEN</span></div><div id="addbox" style="display:none;margin:8px 0;padding:10px;box-shadow:inset 0 0 0 1px var(--amber);background:rgba(255,179,0,.05)">
- <div style="font:700 10px var(--mono);letter-spacing:2px;color:var(--amber);margin-bottom:8px">＋ ADD A MOMENT THE SCANNER MISSED</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-  <input id="add_t" placeholder="Time, e.g. 1:23:45" style="width:140px;background:var(--gm-rec);border:0;box-shadow:inset 0 0 0 1px var(--dim);color:#e6ffee;padding:8px;font:12px var(--mono)">
-  <select id="add_k" style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:8px;font:12px var(--mono)"><option value="voice">A VOICE / EVP</option><option value="sound" selected>A SOUND</option><option value="reaction">US REACTING</option><option value="visual">SOMETHING ON CAMERA</option></select>
-  <input id="add_n" placeholder="What was it? (optional)" maxlength="120" style="flex:1;min-width:160px;background:var(--gm-rec);border:0;box-shadow:inset 0 0 0 1px var(--dim);color:#e6ffee;padding:8px;font:12px var(--mono)">
-  <button class="btn amber" id="add_go">ADD IT</button></div>
- <div id="add_msg" style="font-size:11px;color:var(--muted);margin-top:6px">It gets clipped like the others (so you can make a TikTok from it), and it's saved to help tune the scanner.</div></div><div id="list"></div></div>
- <div class="frame pb help"><b>HOW TO READ THIS:</b> every moment shows the time in your video. <b>ENHANCED AUDIO</b> boosts quiet sounds so they're easier to hear; <b>ORIGINAL</b> is untouched. For possible EVPs, <b>BOOSTED</b> focuses on voice frequencies. A higher % means the scanner is more confident it's worth a listen - it's a tool to point you at moments, not proof.</div>`;
- $('back').onclick=homeView;document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));drawList(stem)});
- $('rep').onclick=async()=>{const r=await fetch(BOX_URL+'/api/report/'+encodeURIComponent(stem),{headers:{Authorization:'Bearer '+TOKEN}});const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=stem.split('__')[1]+' - scan report.txt';a.click()};
- drawList(stem)}
+    if(d.error&&d.have!==undefined){off=d.have;ok=true}else if(d.error)throw new Error(d.error);else{if(d.done){off=file.size;name=d.name||name}else off=d.have;ok=true}}catch(e){if(String(e).includes('login'))return;await new Promise(r=>setTimeout(r,3000*(tries+1)))}}
+  if(!ok){box.innerHTML=`<span class="bad">${esc(file.name)} — upload paused (connection problem). Upload the same file again to continue.</span>`;busy(false);return}draw()}
+ try{await post('/api/info/'+encodeURIComponent(USER+'__'+name.replace(/\.[^.]+$/,'')),info)}catch{}
+ box.innerHTML=`<span class="ok">✓ ${esc(file.name)} uploaded - it's in line to be checked. You'll get a pop-up when the results are ready.</span>`;busy(false);listFiles();storageLine()}
 
+// ================= RESULTS =================
+async function resultsView(stem){clearInterval(poll);VIEWED[stem]=true;CSEEN[stem]=Date.now()/1000;saveSeen();document.querySelectorAll('.toast').forEach(t=>t.remove());
+ RES=await api('/api/results/'+encodeURIComponent(stem));if(RES.error)return alert(RES.error);SEL_STEM=stem;ttInit();FILTER='all';
+ if(!RES.summary||RES.summary_quick){let n=0;const w=setInterval(async()=>{if(++n>40||SEL_STEM!==stem||!$('sumbox'))return clearInterval(w);const r=await api('/api/results/'+encodeURIComponent(stem));if(r.summary&&r.summary!==RES.summary){RES.summary=r.summary;$('sumbox').textContent=r.summary}if(r.summary&&!r.summary_quick)clearInterval(w)},8000)}
+ const it=RES.items,top=[...it].sort((a,b)=>b.score-a.score).slice(0,3),I=RES.info||{};
+ $('app').innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button class="btn" id="back">◄ MY VIDEOS</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" id="pack">⬇ EVIDENCE PACK</button><button class="btn" id="rep">⬇ REPORT</button><button class="btn" id="helpb">❓</button></div></div>
+ <div class="frame"><div class="ph">■ ${esc(RES.video.toUpperCase())}<span>${hms(RES.duration)}</span></div>
+  ${I.place||I.who||I.date?`<div class="pb" style="font-size:11px;border-bottom:1px solid var(--dim)">${I.place?'📍 '+esc(I.place)+' ':''}${I.date?'· 📅 '+esc(I.date)+' ':''}${I.who?'· 👥 '+esc(I.who):''}${I.notes?'<br>📝 '+esc(I.notes):''}</div>`:''}
+  <div class="pb sum" id="sumbox">${RES.summary?esc(RES.summary):'<span style="color:var(--muted)">Writing the summary...</span>'}</div></div>
+ ${RES.preview?`<div class="frame rec"><div class="ph">■ THE WHOLE VIDEO ${tip('Skim the whole video. The coloured marks are the moments the scanner found - tap one to jump there.')}<span>TAP A MARK TO JUMP</span></div><div class="fv">
+  <video id="fullv" controls playsinline preload="metadata" src="${BOX_URL}/preview/${encodeURIComponent(stem)}?t=${encodeURIComponent(TOKEN)}"></video><div class="mbar" id="mbar"></div>
+  <div class="legend"><span class="lg evp"></span>VOICE <span class="lg reaction"></span>REACTION <span class="lg sound"></span>SOUND <span class="lg manual"></span>ADDED</div></div></div>`
+  :`<div class="frame rec pb help">The full-video player isn't ready for this video yet (older scans don't have one - ask Jared to re-scan it).</div>`}
+ ${it.length?`<div class="frame"><div class="ph">■ START HERE: THE ${Math.min(3,it.length)} STRONGEST MOMENTS</div><div class="cards">${top.map(x=>{const [s,c]=STR(x);return `<div class="card" data-goto="${x.id}">
+  <div class="ct">${hms(x.start)}</div><div><span class="ty ${x.type}">${TY[x.type]}</span> <span class="st ${c}">${s}</span></div><div class="cw">${esc(shortWhy(x))}</div><div class="cplay">▶ PLAY</div></div>`}).join('')}</div></div>`:''}
+ <div class="frame rec"><div class="ph">■ ALL MOMENTS (${it.length}) <span>TAP ONE TO WATCH & LISTEN</span></div>
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px 0"><div class="chips">${[['all','ALL'],['strong','STRONG ONLY'],['evp','VOICES'],['reaction','REACTIONS'],['sound','SOUNDS']].map(([k,l])=>`<button class="chip${FILTER===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div>
+  <button class="btn amber" id="addbtn">＋ ADD A MISSED MOMENT</button></div>
+  <div id="addbox" style="display:none;margin:8px 12px;padding:10px;box-shadow:inset 0 0 0 1px var(--amber);background:rgba(255,179,0,.05)">
+  <div style="font:700 10px var(--mono);letter-spacing:2px;color:var(--amber);margin-bottom:8px">＋ ADD A MOMENT THE SCANNER MISSED</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="add_t" placeholder="Time, e.g. 1:23:45" style="width:150px">
+  <select id="add_k" class="sel"><option value="voice">A VOICE</option><option value="sound" selected>A SOUND</option><option value="reaction">US REACTING</option><option value="visual">SOMETHING ON CAMERA</option></select>
+  <input id="add_n" placeholder="What was it? (optional)" maxlength="120" style="flex:1;min-width:160px"><button class="btn amber" id="add_go">ADD IT</button></div>
+  <div id="add_msg" style="font-size:11px;color:var(--muted);margin-top:6px">It gets a clip like the others (you can make a TikTok from it too), and it helps the scanner learn what it missed.</div></div>
+  <div id="list"></div></div>
+ <div class="frame pb help"><b>REMEMBER:</b> the scanner points you at moments <b>worth a listen</b> - it's not proof of anything. Use headphones, listen to the cleaned-up and original versions, and decide for yourself. Your 👍 👎 🙋 marks make it smarter.</div>`;
+ $('back').onclick=homeView;$('helpb').onclick=helpView;
+ $('rep').onclick=async()=>{const r=await fetch(BOX_URL+'/api/report/'+encodeURIComponent(stem),{headers:{Authorization:'Bearer '+TOKEN}});const b=await r.blob();dl(URL.createObjectURL(b),stem.split('__')[1]+' - report.txt')};
+ $('pack').onclick=()=>{toastMsg('Putting your evidence pack together - the download starts in a moment');dl(BOX_URL+'/api/pack/'+encodeURIComponent(stem)+'?t='+encodeURIComponent(TOKEN))};
+ document.querySelectorAll('.chip[data-f]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x===b));drawList(stem)});
+ document.querySelectorAll('[data-goto]').forEach(c=>c.onclick=()=>openItem(+c.dataset.goto,true));
+ wireAdd(stem,(t,k,n)=>post('/api/add_moment/'+encodeURIComponent(stem),{t,kind:k,note:n}),()=>resultsView(stem));
+ drawList(stem);wirePlayer()}
+const shortWhy=x=>(x.why||'').split(' · ')[0];
+function wirePlayer(){const mb=$('mbar'),v=$('fullv');if(!mb||!v)return;const D=RES.duration||1;
+ mb.innerHTML=RES.items.map(x=>`<i class="${x.type}" data-jump="${x.id}" title="${hms(x.start)} · ${TY[x.type]}" style="left:${100*x.start/D}%;width:${Math.max(.6,100*(x.end-x.start)/D)}%"></i>`).join('')+'<b id="mhead"></b>';
+ mb.onclick=e=>{const t=e.target.closest('[data-jump]');if(t){const x=RES.items.find(i=>i.id===+t.dataset.jump);v.currentTime=Math.max(0,x.start-2);v.play().catch(()=>{});openItem(x.id,false)}
+  else{const r=mb.getBoundingClientRect();v.currentTime=D*(e.clientX-r.left)/r.width}};
+ v.ontimeupdate=()=>{const h=$('mhead');if(h)h.style.left=(100*v.currentTime/D)+'%'}}
+function openItem(id,play){if(!document.querySelector(`.it[data-id="${id}"]`)){FILTER='all';document.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));drawList(SEL_STEM)}
+ const el=document.querySelector(`.it[data-id="${id}"]`);if(!el)return;el.classList.add('open');if(el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});
+ if(play){const v=el.querySelector('.ib2 > video');if(v){$('fullv')&&$('fullv').pause();setTimeout(()=>v.play().catch(()=>{}),400)}}}
+const MARKS={keep:'real',nothing:'nothing',team:'me'};
+function drawList(stem){let it=RES.items;if(FILTER==='strong')it=it.filter(x=>x.score>=.85);else if(FILTER!=='all')it=it.filter(x=>x.type===FILTER);
+ const M=(f,dln)=>BOX_URL+'/media/'+encodeURIComponent(stem)+'/'+f+'?t='+encodeURIComponent(TOKEN)+(dln?'&dl='+encodeURIComponent(dln):'');
+ $('list').innerHTML=it.map(x=>{const [s,c]=STR(x),fm=MARKS[x.mark]||'',tg=hms(x.start).replace(/:/g,'-'),cs=(RES.comments||[]).filter(k=>k.item===x.id);
+ return `<div class="it" data-id="${x.id}"><div class="ih"><span class="t">${hms(x.start)}</span><span><span class="ty ${x.type}">${TY[x.type]}</span></span><span class="st ${c}">${s}</span><span class="w">${fm==='real'?'👍 ':fm==='nothing'?'👎 ':fm==='me'?'🙋 ':''}${cs.length?'💬 ':''}${esc(shortWhy(x))}</span></div>
+ <div class="ib2">
+  <div class="what">${TY[x.type]} ${tip(TYI[x.type])} · <span class="st ${c}">${s}</span> ${tip('How sure the scanner is that this is worth a listen. Not proof - you decide.')}</div>
+  ${x.clip?`<video controls playsinline preload="none" src="${M(x.enhanced||x.clip)}"></video>
+  <div class="chips" style="margin-top:6px">${x.enhanced?`<button class="chip on" data-v="${M(x.enhanced)}">CLEANED-UP SOUND</button>`:''}<button class="chip${x.enhanced?'':' on'}" data-v="${M(x.clip)}">ORIGINAL</button> ${tip('Cleaned-up = quiet sounds made louder and hiss reduced, so things are easier to hear. Original = exactly as recorded.')}</div>`:''}
+  ${x.voice?`<div class="aud">🎧 VOICE ON ITS OWN ${tip('An AI removed the background noise so just the voice is left. Best with headphones.')}<audio controls preload="none" src="${M(x.voice)}"></audio></div>`:''}
+  <div class="row2"><span class="lbl">DOWNLOAD:</span>${x.enhanced?`<a class="btn" href="${M(x.enhanced,tg+' '+x.type+' cleaned')}">⬇ CLIP (CLEANED)</a>`:''}${x.clip?`<a class="btn" href="${M(x.clip,tg+' '+x.type+' original')}">⬇ CLIP (ORIGINAL)</a>`:''}${x.voice?`<a class="btn" href="${M(x.voice,tg+' voice only')}">⬇ VOICE ONLY</a>`:''}</div>
+  <div class="row2"><span class="lbl">YOUR VERDICT: ${tip('Your marks teach the scanner. 👍 = real/interesting · 👎 = nothing · 🙋 = that was me or my team.')}</span>
+   <button class="btn mk${fm==='real'?' on':''}" data-mark="real">👍 REAL</button><button class="btn mk${fm==='nothing'?' on':''}" data-mark="nothing">👎 NOTHING</button><button class="btn mk${fm==='me'?' on':''}" data-mark="me">🙋 THAT WAS ME</button>
+   <button class="btn" data-share style="margin-left:auto">🔗 SHARE</button></div>
+  <div class="cmts"><div class="lbl">💬 COMMENTS ${tip('Ask Jared about this moment, or leave a note for yourself.')}</div>${cs.map(k=>`<div class="c"><b>${esc(k.user)}</b> <span>${new Date(k.t*1000).toLocaleString()}</span><br>${esc(k.text)}</div>`).join('')}
+   <div style="display:flex;gap:6px;margin-top:6px"><input data-cin placeholder="Write a comment..." maxlength="1000"><button class="btn" data-cgo>SEND</button></div></div>
+  <details class="more"><summary>🎬 MAKE A TIKTOK FROM THIS</summary>${ttHTML(x)}</details>
+  <details class="more"><summary>MORE DETAILS</summary>
+   <div class="why">${esc(x.why)} · score ${Math.round(x.score*100)}%</div>
+   ${(x.second||x.heard)&&x.type!=='reaction'?`<div class="why">🗣 WHAT THE AIs HEARD ${tip('Two different speech AIs listened. If both hear the same words, that is more convincing.')}<br>AI #1: ${x.heard?'"'+esc(x.heard.slice(0,140))+'"':'nothing clear'}<br>AI #2: ${x.second?esc(x.second.slice(0,140)):'—'}${x.agree?' <b style="color:var(--neon)">✓ BOTH AGREE</b>':''}</div>`:''}
+   ${x.saw?`<div class="why">📷 WHAT THE CAMERA SHOWS ${tip('A vision AI looked at the video 2 seconds before, during and after this moment.')}<br>${esc(x.saw)}</div>`:''}
+   ${x.raw?`<div class="aud">RAW AUDIO<audio controls preload="none" src="${M(x.raw)}"></audio></div><div class="aud">VOICE-BOOSTED<audio controls preload="none" src="${M(x.boosted)}"></audio></div>`:''}
+   ${x.known&&x.known.length?`<div class="known">SOUNDS DETECTED: ${esc(x.known.join(', '))}</div>`:''}${x.context?`<div class="ctx">Said around it: "${esc(x.context.slice(0,300))}"</div>`:''}</details>
+ </div></div>`}).join('')||(RES.items.length?'<div class="pb" style="color:var(--muted)">Nothing in this filter.</div>':'<div class="pb" style="color:var(--muted);font-size:12px;line-height:1.6">The scanner didn\'t find anything worth flagging in this video.<br>That doesn\'t rule anything out - very short or quiet videos often come back empty. If you know something happened, use <b>＋ ADD A MISSED MOMENT</b>.</div>');
+ document.querySelectorAll('.it').forEach(el=>{const id=+el.dataset.id;el.querySelector('.ih').onclick=()=>el.classList.toggle('open');
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=el.querySelector('.ib2 > video'),t=v.currentTime;v.src=b.dataset.v;v.currentTime=t;v.play().catch(()=>{});el.querySelectorAll('[data-v]').forEach(y=>y.classList.toggle('on',y===b))});
+  el.querySelectorAll('[data-mark]').forEach(b=>b.onclick=async()=>{const x=RES.items.find(i=>i.id===id),cur=MARKS[x.mark]||'',m=cur===b.dataset.mark?'':b.dataset.mark;
+   const r=await post('/api/mark/'+encodeURIComponent(stem),{id,mark:m});if(r.error){toastMsg(r.error,false);return}
+   x.mark={real:'keep',nothing:'nothing',me:'team'}[m]||null;drawList(stem);document.querySelector(`.it[data-id="${id}"]`).classList.add('open');toastMsg(m?'Thanks - the scanner will learn from that':'Mark removed')});
+  el.querySelector('[data-share]').onclick=async()=>{const r=await post('/api/share/'+encodeURIComponent(stem),{id});if(r.error){toastMsg(r.error,false);return}
+   const url=location.origin+location.pathname+'?share='+r.token;try{await navigator.clipboard.writeText(url);toastMsg('Link copied - anyone can watch this moment for 7 days')}catch{prompt('Copy this link (works for 7 days):',url)}};
+  const cin=el.querySelector('[data-cin]');el.querySelector('[data-cgo]').onclick=async()=>{if(!cin.value.trim())return;const r=await post('/api/comments/'+encodeURIComponent(stem),{item:id,text:cin.value});
+   if(Array.isArray(r)){RES.comments=r;drawList(stem);document.querySelector(`.it[data-id="${id}"]`).classList.add('open')}};
+  cin.onkeydown=e=>{if(e.key==='Enter')el.querySelector('[data-cgo]').click()}});
+ ttWire(document)}
+
+// ================= PUBLIC SHARED MOMENT (no login) =================
+async function shareView(tok){$('whoami').textContent='SHARED MOMENT';let d;
+ try{const r=await fetch(BOX_URL+'/api/shared/'+encodeURIComponent(tok));d=await r.json();if(!r.ok)throw new Error(d.error||'expired')}
+ catch(e){$('app').innerHTML=`<div class="hero">${EMBLEM}</div><div class="frame pb" style="text-align:center">This link has expired or doesn't exist anymore.</div>`;return}
+ const x=d.item,F=f=>BOX_URL+'/shared/'+encodeURIComponent(tok)+'/'+f,[s,c]=STR(x);
+ $('app').innerHTML=`<div class="hero" style="padding:0">${EMBLEM}</div>
+ <div class="frame"><div class="ph">■ ${TY[x.type]} AT ${hms(x.start)} <span class="st ${c}">${s}</span></div><div class="pb">
+  <div class="help" style="margin-bottom:8px">Shared by <b>${esc(d.by)}</b>${d.place?' · 📍 '+esc(d.place):''}${d.date?' · '+esc(d.date):''} · link works until ${new Date(d.exp*1000).toLocaleDateString()}</div>
+  ${x.clip?`<video controls playsinline src="${F(x.enhanced||x.clip)}"></video><div class="chips" style="margin-top:6px">${x.enhanced?`<button class="chip on" data-v="${F(x.enhanced)}">CLEANED-UP SOUND</button>`:''}<button class="chip${x.enhanced?'':' on'}" data-v="${F(x.clip)}">ORIGINAL</button></div>`:''}
+  ${x.voice?`<div class="aud">🎧 VOICE ON ITS OWN<audio controls src="${F(x.voice)}"></audio></div>`:''}
+  <div class="why">${esc(shortWhy(x))}</div>${x.saw?`<div class="why">📷 ${esc(x.saw)}</div>`:''}
+  <div class="help" style="margin-top:10px">Found by the Spectral Labs evidence scanner. It points out moments worth a listen - you decide what it is. Headphones help.</div></div></div>`;
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=document.querySelector('video'),t=v.currentTime;v.src=b.dataset.v;v.currentTime=t;v.play().catch(()=>{});document.querySelectorAll('[data-v]').forEach(y=>y.classList.toggle('on',y===b))})}
 
 function wireAdd(stem,send,reload){const b=document.getElementById('addbtn');if(!b)return;
  b.onclick=()=>{const x=document.getElementById('addbox');x.style.display=x.style.display==='none'?'block':'none';document.getElementById('add_t').focus()};
@@ -237,6 +422,7 @@ function wireAdd(stem,send,reload){const b=document.getElementById('addbtn');if(
   document.getElementById('add_go').disabled=false;
   if(!r||r.error){m.style.color='#ff8fa3';m.textContent=(r&&r.error)||'Failed.';return}
   m.style.color='var(--neon)';m.textContent='Added.';setTimeout(reload,600)}}
+
 // ---------- TikTok maker ----------
 let TT={},ttPoll=null;
 const HOOKS={evp:'Did you hear that?',reaction:'We all heard it...',sound:'What was that noise?',manual:'Watch this...'};
@@ -246,11 +432,11 @@ function ttHTML(x){const s=TT[x.id]||{};let b='<div class="tth">🎬 TIKTOK CLIP
  if(s.state!=='working'&&(s.state!=='done'||s.redo))b+=`${s.state==='error'?`<div class="tte">// LAST TRY FAILED: ${esc((s.error||'').slice(0,160))}</div>`:''}
   <input data-tt-hook maxlength="80" placeholder="Title on top (blank = &quot;${HOOKS[x.type]}&quot;)" value="${esc(s.hook&&s.hook!==HOOKS[x.type]?s.hook:'')}">
   <input data-tt-place maxlength="60" placeholder="Place line, e.g. Huntington Poor Farm · IN (optional)" value="${esc(localStorage.getItem('tt_place')||'')}">
-  <div class="ttr"><select data-tt-len style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:7px;font:12px var(--mono)">${[[60,'1 MIN'],[120,'2 MIN'],[180,'3 MIN']].map(([v,l])=>`<option value="${v}" ${(+localStorage.getItem('tt_len')||120)===v?'selected':''}>${l}</option>`).join('')}</select><button class="btn" data-tt-go>🎬 MAKE TIKTOK</button><span style="font-size:10px;color:var(--muted)">Animated captions, replay, enhanced audio + logo</span></div>`;
+  <div class="ttr"><select data-tt-len style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:7px;font:12px var(--mono)">${[[60,'1 MIN'],[120,'2 MIN'],[180,'3 MIN']].map(([v,l])=>`<option value="${v}" ${(+localStorage.getItem('tt_len')||120)===v?'selected':''}>${l}</option>`).join('')}</select><label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-tt-clean ${localStorage.getItem('tt_clean')==='0'?'':'checked'}>🌙 NIGHT-VISION CLEANUP</label><label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer" title="Only used on low-resolution footage (under 800 lines). Very slow: roughly an hour per minute of video."><input type="checkbox" data-tt-sharp ${localStorage.getItem('tt_sharp')==='1'?'checked':''}>✨ AI SHARPEN (LOW-RES ONLY · VERY SLOW)</label><button class="btn" data-tt-go>🎬 MAKE TIKTOK</button><span style="font-size:10px;color:var(--muted)">Animated captions, replay, enhanced audio + logo</span></div>`;
  return `<div class="tt" data-tt="${x.id}">${b}</div>`}
 function ttWire(root){root.querySelectorAll('[data-tt]').forEach(el=>{const id=+el.dataset.tt,x=RES.items.find(i=>i.id===id);
- const go=el.querySelector('[data-tt-go]');if(go)go.onclick=async e=>{e.stopPropagation();const hook=el.querySelector('[data-tt-hook]').value,place=el.querySelector('[data-tt-place]').value,len=+el.querySelector('[data-tt-len]').value;localStorage.setItem('tt_place',place);localStorage.setItem('tt_len',len);
-  go.disabled=true;go.textContent='STARTING...';const r=await TT_START(id,hook,place,len);if(r.error){alert(r.error);go.disabled=false;go.textContent='🎬 MAKE TIKTOK';return}
+ const go=el.querySelector('[data-tt-go]');if(go)go.onclick=async e=>{e.stopPropagation();const hook=el.querySelector('[data-tt-hook]').value,place=el.querySelector('[data-tt-place]').value,len=+el.querySelector('[data-tt-len]').value,clean=el.querySelector('[data-tt-clean]').checked?1:0,sharp=el.querySelector('[data-tt-sharp]').checked?1:0;localStorage.setItem('tt_place',place);localStorage.setItem('tt_len',len);localStorage.setItem('tt_clean',clean);localStorage.setItem('tt_sharp',sharp);
+  go.disabled=true;go.textContent='STARTING...';const r=await TT_START(id,hook,place,len,clean,sharp);if(r.error){alert(r.error);go.disabled=false;go.textContent='🎬 MAKE TIKTOK';return}
   TT[id]={state:'working',pct:1,stage:'Starting'};ttRedraw(id);ttStartPoll()};
  const rd=el.querySelector('[data-tt-redo]');if(rd)rd.onclick=e=>{e.stopPropagation();TT[id]={...TT[id],redo:1};ttRedraw(id)};
  el.onclick=e=>e.stopPropagation()})}
@@ -260,18 +446,13 @@ function ttStartPoll(){clearInterval(ttPoll);ttPoll=setInterval(async()=>{const 
  if(!any)clearInterval(ttPoll)},3000)}
 function ttInit(){TT=RES.tiktoks||{};if(Object.values(TT).some(s=>s.state==='working'))ttStartPoll();else clearInterval(ttPoll)}
 let SEL_STEM='';
-const TT_START=(id,hook,place,length)=>api('/api/tiktok/'+encodeURIComponent(SEL_STEM),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,hook,place,length})});
+const TT_START=(id,hook,place,length,clean,sharpen)=>api('/api/tiktok/'+encodeURIComponent(SEL_STEM),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,hook,place,length,clean,sharpen})});
 const TT_STATUS=()=>api('/api/tiktok/'+encodeURIComponent(SEL_STEM));
 const TT_URL=(f,dl)=>BOX_URL+'/tiktok/'+encodeURIComponent(SEL_STEM)+'/'+f+'?t='+encodeURIComponent(TOKEN)+(dl?'&dl=1':'');
-function drawList(stem){let it=RES.items;if(FILTER==='top')it=[...it].sort((a,b)=>b.score-a.score).slice(0,10).sort((a,b)=>a.start-b.start);else if(FILTER!=='all')it=it.filter(x=>x.type===FILTER);
- const M=f=>BOX_URL+'/media/'+encodeURIComponent(stem)+'/'+f+'?t='+encodeURIComponent(TOKEN);
- $('list').innerHTML=it.map(x=>`<div class="it"><div class="ih"><span class="t">${hms(x.start)}</span><span class="ty ${x.type}">${TY[x.type]}</span><span class="w">${esc(x.why)}</span></div>
- <div class="ib2">${x.clip?`<div class="chips">${x.enhanced?`<button class="chip on" data-v="${M(x.enhanced)}">ENHANCED AUDIO</button>`:''}<button class="chip${x.enhanced?'':' on'}" data-v="${M(x.clip)}">ORIGINAL</button></div><video controls playsinline preload="none" src="${M(x.enhanced||x.clip)}"></video>`:''}
- ${x.raw?`<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:9px;color:var(--muted);letter-spacing:1px"><div>RAW<br><audio controls preload="none" src="${M(x.raw)}"></audio></div><div>BOOSTED VOICE<br><audio controls preload="none" src="${M(x.boosted)}"></audio></div></div>`:''}
- ${ttHTML(x)}
- <div class="why">${esc(x.why)} · ${Math.round(x.score*100)}%</div>${x.known&&x.known.length?`<div class="known">SOUNDS DETECTED: ${esc(x.known.join(', '))}</div>`:''}${x.context?`<div class="ctx">"${esc(x.context.slice(0,300))}"</div>`:''}</div></div>`).join('')||(RES.items.length?'<div class="pb" style="color:var(--muted)">// NOTHING IN THIS FILTER</div>':'<div class="pb" style="color:var(--muted);font-size:11px;line-height:1.6">// THE SCANNER DIDN\'T FIND ANYTHING WORTH FLAGGING IN THIS VIDEO.<br>That doesn\'t rule anything out - very short or quiet clips often come back empty.</div>');
- document.querySelectorAll('.it').forEach(el=>{el.querySelector('.ih').onclick=()=>el.classList.toggle('open');
-  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=el.querySelector('video'),t=v.currentTime;v.src=b.dataset.v;v.currentTime=t;v.play();el.querySelectorAll('[data-v]').forEach(y=>y.classList.toggle('on',y===b))})});ttWire(document)}
-if(BOX_URL.includes('YOUR-TAILNET'))$('app').innerHTML='<div class="frame pb" style="color:var(--amber)">// SETUP NEEDED: open index.html and set BOX_URL to your Tailscale Funnel address.</div>';
-else TOKEN?homeView():loginView();
+
+
+const SHARE=new URLSearchParams(location.search).get('share');
+if(SHARE)shareView(SHARE);
+else if(BOX_URL.includes('YOUR-TAILNET'))$('app').innerHTML='<div class="frame pb" style="color:var(--amber)">// SETUP NEEDED: set BOX_URL in index.html.</div>';
+else TOKEN?(localStorage.getItem('sl_tour_'+USER)?homeView():tourView()):loginView();
 </script></body></html>
