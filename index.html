@@ -92,6 +92,14 @@ input:focus{outline:none;box-shadow:inset 0 0 0 1px var(--neon)}
 video{width:100%;max-width:520px;background:#000;box-shadow:0 0 0 1px var(--dim);margin-top:6px}audio{width:100%;max-width:320px;height:34px;filter:hue-rotate(80deg) saturate(1.4)}
 .why{font-size:11px;color:#cfe;margin:10px 0 4px;line-height:1.5}.ctx{font-size:11px;color:var(--muted);font-style:italic}.known{font-size:10px;color:var(--amber);margin-top:4px}
 .help{font-size:11px;line-height:1.7;color:var(--muted)}.help b{color:var(--neon-b)}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:20;width:min(520px,94vw);padding:16px 18px;background:rgba(6,13,8,.97);
+box-shadow:inset 0 0 0 2px var(--neon),0 0 40px rgba(0,255,85,.35);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);animation:drop .35s ease-out}
+.toast b{display:block;color:var(--neon-b);font-size:15px;letter-spacing:1.5px;margin-bottom:4px}.toast p{margin:0 0 12px;color:#cfe;font-size:12px;word-break:break-all}
+.toast .row{display:flex;gap:8px}.toast .x{background:none;border:0;color:var(--muted);font:11px var(--mono);cursor:pointer;letter-spacing:1px}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+.btn.go{background:var(--neon);color:var(--void);box-shadow:0 0 0 0 rgba(0,255,85,.7);animation:ping 1.6s infinite}.btn.go:hover{background:var(--neon-b);color:var(--void)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,255,85,.6)}70%{box-shadow:0 0 0 10px rgba(0,255,85,0)}100%{box-shadow:0 0 0 0 rgba(0,255,85,0)}}
+.new{background:var(--amber);color:var(--void);font-size:9px;font-weight:900;padding:1px 6px;margin-left:6px;letter-spacing:1px}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.ih{grid-template-columns:60px 1fr}.ih .w{grid-column:1/-1}}
 </style></head><body>
 <canvas id="hud"></canvas>
@@ -166,23 +174,34 @@ async function homeView(){clearInterval(poll);$('whoami').textContent='OPERATOR:
  ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
  dz.addEventListener('drop',e=>[...e.dataTransfer.files].forEach(upload));
  await listFiles();poll=setInterval(listFiles,15000)}
+const SEEN=JSON.parse(localStorage.getItem('sl_seen')||'{}'),VIEWED=JSON.parse(localStorage.getItem('sl_viewed')||'{}');let titleT=null;
+function saveSeen(){localStorage.setItem('sl_seen',JSON.stringify(SEEN));localStorage.setItem('sl_viewed',JSON.stringify(VIEWED))}
+function announce(f){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';
+ t.innerHTML=`<b>✓ YOUR RESULTS ARE READY</b><p>${esc(f.name)} has finished scanning.</p><div class="row"><button class="cmd" style="height:42px;flex:1">VIEW RESULTS</button><button class="x">LATER</button></div>`;
+ document.body.appendChild(t);t.querySelector('.cmd').onclick=()=>{t.remove();resultsView(f.stem)};t.querySelector('.x').onclick=()=>t.remove();
+ try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification('Spectral Labs: results ready',{body:f.name+' has finished scanning. Tap to view.',icon:'favicon.png'});n.onclick=()=>{window.focus();resultsView(f.stem);n.close()}}}catch{}
+ clearInterval(titleT);let on=false;const base=document.title;titleT=setInterval(()=>{document.title=(on=!on)?'✓ Results ready':base},1000);
+ const stop=()=>{clearInterval(titleT);document.title=base;window.removeEventListener('focus',stop)};window.addEventListener('focus',stop);setTimeout(stop,60000);
+ try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.18)}catch{}}
 async function listFiles(){if(!$('files'))return;let d;try{d=await api('/api/files')}catch{return}
+ (d.files||[]).forEach(f=>{const was=SEEN[f.stem];if(f.has_results&&was===false)announce(f);SEEN[f.stem]=!!f.has_results});saveSeen();
  $('cnt').textContent=(d.files||[]).length+' FILE(S)';
  $('files').innerHTML=(d.files||[]).length?d.files.map(f=>{let st='<span>WAITING</span>';
-  if(f.has_results)st='<span class="ok">■ RESULTS READY</span>';else if(f.status&&f.status.stage==='Error')st='<span class="bad">SCAN PROBLEM - LET JARED KNOW</span>';
+  if(f.has_results)st='<span class="ok">■ RESULTS READY</span>'+(VIEWED[f.stem]?'':'<span class="new">NEW</span>');else if(f.status&&f.status.stage==='Error')st='<span class="bad">SCAN PROBLEM - LET JARED KNOW</span>';
   else if(f.status&&f.status.pct>0&&f.status.pct<100)st=`<span class="run">SCANNING ${f.status.pct}% · ${esc((f.status.stage||'').toUpperCase())}</span>`;else if(f.queued)st=`<span class="run">IN QUEUE · POSITION ${f.queue_pos}</span>`;
-  return `<div class="file"><div><b>${esc(f.name)}</b><small>${(f.size/1e9).toFixed(2)} GB // ${st}</small></div>${f.has_results?`<button class="btn" data-s="${esc(f.stem)}">VIEW ▶</button>`:''}</div>`}).join('')
+  return `<div class="file"><div><b>${esc(f.name)}</b><small>${(f.size/1e9).toFixed(2)} GB // ${st}</small></div>${f.has_results?`<button class="btn${VIEWED[f.stem]?'':' go'}" data-s="${esc(f.stem)}">VIEW RESULTS ▶</button>`:''}</div>`}).join('')
   :'<div class="pb" style="color:var(--muted);font-size:11px">// NO FOOTAGE YET. UPLOAD A VIDEO ABOVE AND IT WILL BE SCANNED AUTOMATICALLY.</div>';
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>resultsView(b.dataset.s))}
-async function upload(file){const box=document.createElement('div');box.className='up';$('ups').appendChild(box);busy(true);
+async function upload(file){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch{}
+ const box=document.createElement('div');box.className='up';$('ups').appendChild(box);busy(true);
  const CH=8*1024*1024;let off=0;try{off=(await api('/api/upload?name='+encodeURIComponent(file.name))).have||0}catch{}
  const draw=()=>box.innerHTML=`${esc(file.name)} — ${Math.round(100*off/file.size)}%<div class="bar"><i style="width:${100*off/file.size}%"></i></div>`;draw();
  while(off<file.size){const end=Math.min(file.size,off+CH);let ok=false;
   for(let tries=0;tries<5&&!ok;tries++){try{const d=await api('/api/upload',{method:'POST',headers:{'X-File-Name':file.name,'X-Offset':off,'X-Total':file.size},body:file.slice(off,end)});
     if(d.error&&d.have!==undefined){off=d.have;ok=true}else if(d.error)throw new Error(d.error);else{off=d.done?file.size:d.have;ok=true}}catch(e){if(String(e).includes('login'))return;await new Promise(r=>setTimeout(r,3000*(tries+1)))}}
   if(!ok){box.innerHTML=`<span class="bad">${esc(file.name)} — upload paused (connection problem). Upload the same file again to resume.</span>`;busy(false);return}draw()}
- box.innerHTML=`<span class="ok">✓ ${esc(file.name)} uploaded — it's in the scan queue. Results show up below when ready.</span>`;busy(false);listFiles()}
-async function resultsView(stem){clearInterval(poll);RES=await api('/api/results/'+encodeURIComponent(stem));if(RES.error)return alert(RES.error);
+ box.innerHTML=`<span class="ok">✓ ${esc(file.name)} uploaded — it's in the scan queue. Keep this page open and you'll get a pop-up when the results are ready.</span>`;busy(false);listFiles()}
+async function resultsView(stem){clearInterval(poll);VIEWED[stem]=true;saveSeen();document.querySelectorAll('.toast').forEach(t=>t.remove());RES=await api('/api/results/'+encodeURIComponent(stem));if(RES.error)return alert(RES.error);
  const it=RES.items,c=t=>it.filter(x=>x.type===t).length;
  $('app').innerHTML=`<div><button class="btn" id="back">◄ RTN</button></div>
  <div class="frame"><div class="ph">■ ${esc(RES.video.toUpperCase())}<span>${hms(RES.duration)}</span></div><div class="pb sum">${RES.summary?esc(RES.summary):'<span style="color:var(--muted)">// Summary is being written - check back in a few minutes.</span>'}</div></div>
@@ -199,7 +218,7 @@ function drawList(stem){let it=RES.items;if(FILTER==='top')it=[...it].sort((a,b)
  $('list').innerHTML=it.map(x=>`<div class="it"><div class="ih"><span class="t">${hms(x.start)}</span><span class="ty ${x.type}">${TY[x.type]}</span><span class="w">${esc(x.why)}</span></div>
  <div class="ib2">${x.clip?`<div class="chips">${x.enhanced?`<button class="chip on" data-v="${M(x.enhanced)}">ENHANCED AUDIO</button>`:''}<button class="chip${x.enhanced?'':' on'}" data-v="${M(x.clip)}">ORIGINAL</button></div><video controls playsinline preload="none" src="${M(x.enhanced||x.clip)}"></video>`:''}
  ${x.raw?`<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:9px;color:var(--muted);letter-spacing:1px"><div>RAW<br><audio controls preload="none" src="${M(x.raw)}"></audio></div><div>BOOSTED VOICE<br><audio controls preload="none" src="${M(x.boosted)}"></audio></div></div>`:''}
- <div class="why">${esc(x.why)} · ${Math.round(x.score*100)}%</div>${x.known&&x.known.length?`<div class="known">SOUNDS DETECTED: ${esc(x.known.join(', '))}</div>`:''}${x.context?`<div class="ctx">"${esc(x.context.slice(0,300))}"</div>`:''}</div></div>`).join('')||'<div class="pb" style="color:var(--muted)">// NOTHING HERE</div>';
+ <div class="why">${esc(x.why)} · ${Math.round(x.score*100)}%</div>${x.known&&x.known.length?`<div class="known">SOUNDS DETECTED: ${esc(x.known.join(', '))}</div>`:''}${x.context?`<div class="ctx">"${esc(x.context.slice(0,300))}"</div>`:''}</div></div>`).join('')||(RES.items.length?'<div class="pb" style="color:var(--muted)">// NOTHING IN THIS FILTER</div>':'<div class="pb" style="color:var(--muted);font-size:11px;line-height:1.6">// THE SCANNER DIDN\'T FIND ANYTHING WORTH FLAGGING IN THIS VIDEO.<br>That doesn\'t rule anything out - very short or quiet clips often come back empty.</div>');
  document.querySelectorAll('.it').forEach(el=>{el.querySelector('.ih').onclick=()=>el.classList.toggle('open');
   el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=el.querySelector('video'),t=v.currentTime;v.src=b.dataset.v;v.currentTime=t;v.play();el.querySelectorAll('[data-v]').forEach(y=>y.classList.toggle('on',y===b))})})}
 if(BOX_URL.includes('YOUR-TAILNET'))$('app').innerHTML='<div class="frame pb" style="color:var(--amber)">// SETUP NEEDED: open index.html and set BOX_URL to your Tailscale Funnel address.</div>';
