@@ -5,7 +5,11 @@
 <link rel="icon" href="favicon.png">
 <script>
 /* ============ SETTINGS: your box's public portal address (no slash at the end) ============ */
-const BOX_URL = "https://spectral-labs.duckdns.org";
+const PUBLIC_BOX = "https://spectral-labs.duckdns.org";
+const PUBLIC_SITE = "https://spectral-labs-llc.github.io/spectral-portal/";
+const LOCAL_SITE = "http://192.168.0.141:7870";           // the box itself - use this on Jared's home Wi-Fi
+/* opened straight from the box on the home network -> talk to the box directly; otherwise go through the internet address */
+const BOX_URL = (location.port === "7870" || /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)) ? location.origin : PUBLIC_BOX;
 </script>
 <style>
 /* ===== SPECTRAL LABS ULTRA-TACTICAL THEME (matches the Android app) ===== */
@@ -212,11 +216,11 @@ function loginView(){clearInterval(poll);$('whoami').textContent='NOT LOGGED IN'
  $('app').innerHTML=`<div class="hero">${EMBLEM}<div class="glitch" data-t="SPECTRAL LABS">SPECTRAL LABS</div><div class="sub" style="margin-top:6px">EVIDENCE CHECKER FOR YOUR INVESTIGATION VIDEOS</div></div>
  <div class="frame login"><div class="ph">■ LOG IN</div><div class="pb"><label>YOUR NAME</label><input id="u" autocomplete="username"><label>PASSWORD</label><input id="p" type="password" autocomplete="current-password">
  <div class="err" id="e"></div><button class="cmd" style="height:46px;width:100%;margin-top:6px" id="go">LOG IN</button>
- <div class="help" style="margin-top:10px">No login yet? Ask Jared to make you one.</div></div></div>
+ <div class="help" style="margin-top:10px">No login yet? Ask Jared to make you one.${BOX_URL===PUBLIC_BOX?`<br>On Jared's home Wi-Fi? Use <a style="color:var(--neon)" href="${LOCAL_SITE}">${LOCAL_SITE}</a> (much faster uploads).`:'<br><b style="color:var(--neon)">✓ Connected straight to the box over Wi-Fi.</b>'}</div></div></div>
  <div class="frame pb help" style="max-width:420px;margin:0 auto"><b>How it works:</b> upload a video from your investigation. An AI listens to every second and points out moments worth a listen - possible voices, team reactions and strange sounds - with cleaned-up audio, clips you can download, and a short summary. You get a pop-up when it's done.</div>`;
  const go=async()=>{$('e').textContent='';$('go').disabled=true;try{const r=await fetch(BOX_URL+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:$('u').value,password:$('p').value})});
   const d=await r.json();if(d.token){TOKEN=d.token;USER=d.user;localStorage.setItem('sl_token',TOKEN);localStorage.setItem('sl_user',USER);localStorage.getItem('sl_tour_'+USER)?homeView():tourView()}else $('e').textContent=d.error||'Login failed'}
-  catch(x){$('e').textContent='Can\'t reach the Spectral Labs server right now. It may be turned off - try again later.'}$('go').disabled=false};
+  catch(x){$('e').innerHTML='Can\'t reach the Spectral Labs server right now. It may be turned off - try again later.'+(BOX_URL===PUBLIC_BOX?`<br><br><b>At Jared's house on the Wi-Fi?</b> Open <a style="color:var(--neon)" href="${LOCAL_SITE}">${LOCAL_SITE}</a> instead.`:'')}$('go').disabled=false};
  $('go').onclick=go;$('p').onkeydown=e=>{if(e.key==='Enter')go()}}
 function logout(){api('/api/logout',{method:'POST'}).catch(()=>{});TOKEN=null;localStorage.removeItem('sl_token');loginView()}
 
@@ -393,7 +397,7 @@ function drawList(stem){let it=RES.items;if(FILTER==='strong')it=it.filter(x=>x.
    const r=await post('/api/mark/'+encodeURIComponent(stem),{id,mark:m});if(r.error){toastMsg(r.error,false);return}
    x.mark={real:'keep',nothing:'nothing',me:'team'}[m]||null;drawList(stem);document.querySelector(`.it[data-id="${id}"]`).classList.add('open');toastMsg(m?'Thanks - the scanner will learn from that':'Mark removed')});
   el.querySelector('[data-share]').onclick=async()=>{const r=await post('/api/share/'+encodeURIComponent(stem),{id});if(r.error){toastMsg(r.error,false);return}
-   const url=location.origin+location.pathname+'?share='+r.token;try{await navigator.clipboard.writeText(url);toastMsg('Link copied - anyone can watch this moment for 7 days')}catch{prompt('Copy this link (works for 7 days):',url)}};
+   const url=PUBLIC_SITE+'?share='+r.token;try{await navigator.clipboard.writeText(url);toastMsg('Link copied - anyone can watch this moment for 7 days')}catch{prompt('Copy this link (works for 7 days):',url)}};
   const cin=el.querySelector('[data-cin]');el.querySelector('[data-cgo]').onclick=async()=>{if(!cin.value.trim())return;const r=await post('/api/comments/'+encodeURIComponent(stem),{item:id,text:cin.value});
    if(Array.isArray(r)){RES.comments=r;drawList(stem);document.querySelector(`.it[data-id="${id}"]`).classList.add('open')}};
   cin.onkeydown=e=>{if(e.key==='Enter')el.querySelector('[data-cgo]').click()}});
@@ -432,11 +436,14 @@ function ttHTML(x){const s=TT[x.id]||{};let b='<div class="tth">🎬 TIKTOK CLIP
  if(s.state!=='working'&&(s.state!=='done'||s.redo))b+=`${s.state==='error'?`<div class="tte">// LAST TRY FAILED: ${esc((s.error||'').slice(0,160))}</div>`:''}
   <input data-tt-hook maxlength="80" placeholder="Title on top (blank = &quot;${HOOKS[x.type]}&quot;)" value="${esc(s.hook&&s.hook!==HOOKS[x.type]?s.hook:'')}">
   <input data-tt-place maxlength="60" placeholder="Place line, e.g. Huntington Poor Farm · IN (optional)" value="${esc(localStorage.getItem('tt_place')||'')}">
-  <div class="ttr"><select data-tt-len style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:7px;font:12px var(--mono)">${[[60,'1 MIN'],[120,'2 MIN'],[180,'3 MIN']].map(([v,l])=>`<option value="${v}" ${(+localStorage.getItem('tt_len')||120)===v?'selected':''}>${l}</option>`).join('')}</select><label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-tt-clean ${localStorage.getItem('tt_clean')==='0'?'':'checked'}>🌙 NIGHT-VISION CLEANUP</label><label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer" title="Only used on low-resolution footage (under 800 lines). Very slow: roughly an hour per minute of video."><input type="checkbox" data-tt-sharp ${localStorage.getItem('tt_sharp')==='1'?'checked':''}>✨ AI SHARPEN (LOW-RES ONLY · VERY SLOW)</label><button class="btn" data-tt-go>🎬 MAKE TIKTOK</button><span style="font-size:10px;color:var(--muted)">Animated captions, replay, enhanced audio + logo</span></div>`;
+  <div class="ttr"><select data-tt-len style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:7px;font:12px var(--mono)">${[[30,'30 SEC'],[45,'45 SEC'],[60,'1 MIN'],[120,'2 MIN'],[180,'3 MIN']].map(([v,l])=>`<option value="${v}" ${(+localStorage.getItem('tt_len')||120)===v?'selected':''}>${l}</option>`).join('')}</select><select data-tt-hookt style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:7px;font:12px var(--mono)" title="How long the big title stays on screen">${[[0,'TITLE: WHOLE CLIP'],[3,'TITLE: FIRST 3 SEC'],[6,'TITLE: FIRST 6 SEC']].map(([v,l])=>`<option value="${v}" ${(+(localStorage.getItem('tt_hookt')||0))===v?'selected':''}>${l}</option>`).join('')}</select>
+  <select data-tt-caps style="background:var(--gm-rec);color:var(--neon-b);border:0;box-shadow:inset 0 0 0 1px var(--dim);padding:7px;font:12px var(--mono)" title="Word-by-word captions">${[['below','WORDS: BIG, UNDER VIDEO'],['lower','WORDS: SMALL, LOWER'],['off','WORDS: OFF']].map(([v,l])=>`<option value="${v}" ${(localStorage.getItem('tt_caps')||'below')===v?'selected':''}>${l}</option>`).join('')}</select>
+  <label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer" title="If something visibly moves at the moment (door, object, shadow), circle it and point an arrow at it"><input type="checkbox" data-tt-arrows ${localStorage.getItem('tt_arrows')==='0'?'':'checked'}>➜ ARROW ON MOVEMENT</label>
+  <label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-tt-clean ${localStorage.getItem('tt_clean')==='0'?'':'checked'}>🌙 NIGHT-VISION CLEANUP</label><label style="font-size:10px;display:flex;gap:4px;align-items:center;cursor:pointer" title="Only used on low-resolution footage (under 800 lines). Very slow: roughly an hour per minute of video."><input type="checkbox" data-tt-sharp ${localStorage.getItem('tt_sharp')==='1'?'checked':''}>✨ AI SHARPEN (LOW-RES ONLY · VERY SLOW)</label><button class="btn" data-tt-go>🎬 MAKE TIKTOK</button><span style="font-size:10px;color:var(--muted)">Animated captions, replay, enhanced audio + logo</span></div>`;
  return `<div class="tt" data-tt="${x.id}">${b}</div>`}
 function ttWire(root){root.querySelectorAll('[data-tt]').forEach(el=>{const id=+el.dataset.tt,x=RES.items.find(i=>i.id===id);
- const go=el.querySelector('[data-tt-go]');if(go)go.onclick=async e=>{e.stopPropagation();const hook=el.querySelector('[data-tt-hook]').value,place=el.querySelector('[data-tt-place]').value,len=+el.querySelector('[data-tt-len]').value,clean=el.querySelector('[data-tt-clean]').checked?1:0,sharp=el.querySelector('[data-tt-sharp]').checked?1:0;localStorage.setItem('tt_place',place);localStorage.setItem('tt_len',len);localStorage.setItem('tt_clean',clean);localStorage.setItem('tt_sharp',sharp);
-  go.disabled=true;go.textContent='STARTING...';const r=await TT_START(id,hook,place,len,clean,sharp);if(r.error){alert(r.error);go.disabled=false;go.textContent='🎬 MAKE TIKTOK';return}
+ const go=el.querySelector('[data-tt-go]');if(go)go.onclick=async e=>{e.stopPropagation();const hook=el.querySelector('[data-tt-hook]').value,place=el.querySelector('[data-tt-place]').value,len=+el.querySelector('[data-tt-len]').value,clean=el.querySelector('[data-tt-clean]').checked?1:0,sharp=el.querySelector('[data-tt-sharp]').checked?1:0,hookt=+el.querySelector('[data-tt-hookt]').value,caps=el.querySelector('[data-tt-caps]').value,arrows=el.querySelector('[data-tt-arrows]').checked?1:0;localStorage.setItem('tt_hookt',hookt);localStorage.setItem('tt_caps',caps);localStorage.setItem('tt_arrows',arrows);localStorage.setItem('tt_place',place);localStorage.setItem('tt_len',len);localStorage.setItem('tt_clean',clean);localStorage.setItem('tt_sharp',sharp);
+  go.disabled=true;go.textContent='STARTING...';const r=await TT_START(id,hook,place,len,clean,sharp,{hook_time:hookt,captions:caps,arrows});if(r.error){alert(r.error);go.disabled=false;go.textContent='🎬 MAKE TIKTOK';return}
   TT[id]={state:'working',pct:1,stage:'Starting'};ttRedraw(id);ttStartPoll()};
  const rd=el.querySelector('[data-tt-redo]');if(rd)rd.onclick=e=>{e.stopPropagation();TT[id]={...TT[id],redo:1};ttRedraw(id)};
  el.onclick=e=>e.stopPropagation()})}
@@ -446,7 +453,7 @@ function ttStartPoll(){clearInterval(ttPoll);ttPoll=setInterval(async()=>{const 
  if(!any)clearInterval(ttPoll)},3000)}
 function ttInit(){TT=RES.tiktoks||{};if(Object.values(TT).some(s=>s.state==='working'))ttStartPoll();else clearInterval(ttPoll)}
 let SEL_STEM='';
-const TT_START=(id,hook,place,length,clean,sharpen)=>api('/api/tiktok/'+encodeURIComponent(SEL_STEM),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,hook,place,length,clean,sharpen})});
+const TT_START=(id,hook,place,length,clean,sharpen,o={})=>api('/api/tiktok/'+encodeURIComponent(SEL_STEM),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,hook,place,length,clean,sharpen,...o})});
 const TT_STATUS=()=>api('/api/tiktok/'+encodeURIComponent(SEL_STEM));
 const TT_URL=(f,dl)=>BOX_URL+'/tiktok/'+encodeURIComponent(SEL_STEM)+'/'+f+'?t='+encodeURIComponent(TOKEN)+(dl?'&dl=1':'');
 
